@@ -102,12 +102,14 @@ export function AudioPlayerControl({
 
   // Try starting Ishq Wala Love MP3 on mount, and reliably unlock on first pointer/key gesture
   useEffect(() => {
-    if (sourceMode === 'synth' || isTheatreOpen || !wantPlaying) return;
+    if (isMuted || sourceMode === 'synth' || isTheatreOpen || !wantPlaying) return;
     tryPlayAudio();
 
-    const unlock = () => {
+    const unlock = (e: Event) => {
+      const target = e.target as Element | null;
+      if (target?.closest?.('[data-audio-mute-toggle]')) return;
       const el = audioRef.current;
-      if (!el || !wantPlaying || isTheatreOpen) return;
+      if (!el || isMuted || !wantPlaying || isTheatreOpen) return;
       if (el.paused) {
         tryPlayAudio();
       }
@@ -118,7 +120,7 @@ export function AudioPlayerControl({
       window.removeEventListener('pointerdown', unlock);
       window.removeEventListener('keydown', unlock);
     };
-  }, [sourceMode, isTheatreOpen, wantPlaying, tryPlayAudio]);
+  }, [isMuted, sourceMode, isTheatreOpen, wantPlaying, tryPlayAudio]);
 
   // Start immediately when Enter is clicked on the opening screen
   useEffect(() => {
@@ -143,10 +145,10 @@ export function AudioPlayerControl({
     if (isTheatreOpen) {
       el?.pause();
       if (sourceMode === 'synth') celebrationAudio.pause();
-    } else if (sourceMode !== 'synth' && wantPlaying) {
+    } else if (!isMuted && sourceMode !== 'synth' && wantPlaying) {
       tryPlayAudio();
     }
-  }, [isTheatreOpen, sourceMode, wantPlaying, tryPlayAudio]);
+  }, [isTheatreOpen, isMuted, sourceMode, wantPlaying, tryPlayAudio]);
 
   // Reload & start cleanly whenever switching between bundled Ishq MP3 and uploaded local MP3
   useEffect(() => {
@@ -167,8 +169,14 @@ export function AudioPlayerControl({
       ? synthSnap.isPlaying && !synthSnap.isMuted && !isTheatreOpen
       : isPlaying && !isMuted && !isTheatreOpen && volume > 0;
 
+  // Keep the speaker button ON by default first; clicking it turns audio off immediately
+  const isSpeakerOn =
+    sourceMode === 'synth'
+      ? !isMuted && !synthSnap.isMuted && !isTheatreOpen && (synthSnap.isPlaying || wantPlaying)
+      : !isMuted && wantPlaying && !isTheatreOpen && volume > 0;
+
   const handleToggleMute = () => {
-    const nextMuted = !isMuted;
+    const nextMuted = isSpeakerOn;
     setIsMuted(nextMuted);
 
     if (sourceMode === 'synth') {
@@ -182,7 +190,10 @@ export function AudioPlayerControl({
     const el = audioRef.current;
     if (!el) return;
     el.muted = nextMuted;
-    if (!nextMuted && el.paused && !isTheatreOpen) {
+    if (nextMuted) {
+      el.pause();
+      setIsPlaying(false);
+    } else if (!isTheatreOpen) {
       setWantPlaying(true);
       el.volume = Math.max(0.05, volume / 100);
       if (volume === 0) setVolume(65);
@@ -282,7 +293,9 @@ export function AudioPlayerControl({
         ? isMuted
           ? 'Muted · Tap to unmute'
           : 'Background MP3 · Looping'
-        : 'Tap play to listen'
+        : isMuted
+          ? 'Muted · Tap to turn on'
+          : 'Ready · Speaker is ON'
       : sourceMode === 'local'
         ? isPlaying
           ? 'Custom MP3 Playing'
@@ -299,6 +312,7 @@ export function AudioPlayerControl({
       <audio
         ref={audioRef}
         src={activeAudioSrc}
+        autoPlay
         loop
         preload="auto"
         onPlay={() => setIsPlaying(true)}
@@ -320,10 +334,10 @@ export function AudioPlayerControl({
           aria-label="Toggle music controls"
           title="Ishq Wala Love · Music controls"
           className={`flex h-11 cursor-pointer items-center gap-2 whitespace-nowrap rounded-full px-3.5 text-[11px] font-medium tracking-[0.1em] uppercase focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f1d18a]/80 ${
-            isAudible ? 'hud-btn-active' : 'hud-btn-glass'
+            isSpeakerOn ? 'hud-btn-active' : 'hud-btn-glass'
           }`}
         >
-          {sourceMode === 'ishq' && isAudible ? (
+          {sourceMode === 'ishq' && isSpeakerOn ? (
             <Heart
               className="relative z-10 h-3.5 w-3.5 shrink-0 fill-[#ff8ec4] text-[#ffb8da] animate-pulse"
               strokeWidth={1.8}
@@ -332,14 +346,14 @@ export function AudioPlayerControl({
           ) : (
             <Music
               className={`relative z-10 h-3.5 w-3.5 shrink-0 ${
-                isAudible ? 'text-[#ffe394]' : 'text-[#e9d8ac]'
+                isSpeakerOn ? 'text-[#ffe394]' : 'text-[#e9d8ac]'
               }`}
               strokeWidth={1.8}
               aria-hidden="true"
             />
           )}
           <span className="relative z-10 hidden sm:inline">
-            {sourceMode === 'ishq' ? 'Ishq Wala Love' : isAudible ? 'Playing' : 'Music'}
+            {sourceMode === 'ishq' ? 'Ishq Wala Love' : isSpeakerOn ? 'Playing' : 'Music'}
           </span>
           {isOpen ? (
             <ChevronUp className="relative z-10 hidden h-3.5 w-3.5 opacity-80 sm:inline" aria-hidden="true" />
@@ -350,15 +364,16 @@ export function AudioPlayerControl({
 
         <button
           type="button"
+          data-audio-mute-toggle="true"
           onClick={handleToggleMute}
-          aria-label={isAudible ? 'Mute background music' : 'Play & unmute Ishq Wala Love'}
-          aria-pressed={isAudible}
-          title={isAudible ? 'Mute music' : 'Play Ishq Wala Love'}
+          aria-label={isSpeakerOn ? 'Turn off background music' : 'Turn on background music'}
+          aria-pressed={isSpeakerOn}
+          title={isSpeakerOn ? 'Speaker ON · Click to turn off' : 'Speaker OFF · Click to turn on'}
           className={`group flex h-11 w-11 cursor-pointer items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f1d18a]/80 focus-visible:ring-offset-2 focus-visible:ring-offset-[#050615] ${
-            isAudible ? 'hud-btn-active' : 'hud-btn-glass'
+            isSpeakerOn ? 'hud-btn-active' : 'hud-btn-glass'
           }`}
         >
-          {isAudible ? (
+          {isSpeakerOn ? (
             <Volume2
               className="relative z-10 h-[18px] w-[18px] text-[#ffe394] transition-transform duration-200 group-hover:scale-110"
               strokeWidth={1.7}
