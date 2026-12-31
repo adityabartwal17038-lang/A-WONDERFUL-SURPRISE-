@@ -109,12 +109,12 @@ export function SoundTheatreModal({ isOpen, onClose }: SoundTheatreModalProps) {
       role="region"
       aria-label="Sound Theatre — Tum Ho Toh (Saiyaara)"
     >
-      <div className="overflow-hidden rounded-3xl border border-[#d18cff]/55 bg-gradient-to-b from-[#1a123d]/96 via-[#130d2e]/96 to-[#0b0920]/96 shadow-[0_22px_70px_rgba(0,0,0,0.82),0_0_45px_rgba(196,116,255,0.28)]">
+      <div className="hud-glass-strong overflow-hidden rounded-3xl">
         {/* Compact Header */}
         <div className="flex items-center justify-between gap-2 px-4 py-3 sm:px-5">
           <div className="min-w-0">
-            <div className="flex items-center gap-1.5 text-[10px] font-medium tracking-[0.24em] text-[#e2a8ff] uppercase">
-              <Music2 className="h-3 w-3 shrink-0" aria-hidden="true" />
+            <div className="flex items-center gap-1.5 text-[10px] font-medium tracking-[0.24em] text-[#f2c985] uppercase">
+              <Music2 className="h-3 w-3 shrink-0 text-[#e8b4ff]" aria-hidden="true" />
               <span className="truncate">Now Playing · Saiyaara</span>
             </div>
             <h3 className="truncate font-serif text-[20px] font-normal leading-tight text-[#fff5d9]">
@@ -127,17 +127,21 @@ export function SoundTheatreModal({ isOpen, onClose }: SoundTheatreModalProps) {
               type="button"
               onClick={() => setIsCompact((c) => !c)}
               aria-label={isCompact ? 'Expand player' : 'Minimize player'}
-              className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-white/5 text-[#dfd9ed] hover:border-[#d18cff]/60"
+              className="hud-btn-glass flex h-8 w-8 cursor-pointer items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffe59e]"
             >
-              {isCompact ? <Maximize2 className="h-3.5 w-3.5" /> : <Minimize2 className="h-3.5 w-3.5" />}
+              {isCompact ? (
+                <Maximize2 className="relative z-10 h-3.5 w-3.5" />
+              ) : (
+                <Minimize2 className="relative z-10 h-3.5 w-3.5" />
+              )}
             </button>
             <button
               type="button"
               onClick={onClose}
               aria-label="Close Sound Theatre"
-              className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-white/5 text-[#dfd9ed] hover:border-[#d18cff]/60 hover:text-white"
+              className="hud-btn-glass flex h-8 w-8 cursor-pointer items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffe59e]"
             >
-              <X className="h-4 w-4" strokeWidth={1.85} />
+              <X className="relative z-10 h-4 w-4" strokeWidth={1.85} />
             </button>
           </div>
         </div>
@@ -158,27 +162,23 @@ export function SoundTheatreModal({ isOpen, onClose }: SoundTheatreModalProps) {
                     setSelectedSongIdx(idx);
                     setMode('embed');
                   }}
-                  className={`cursor-pointer rounded-full border px-3 py-1 text-[11px] font-medium transition-colors ${
-                    active
-                      ? 'border-[#e0a2ff] bg-[#b86bff]/30 text-[#fff6e6]'
-                      : 'border-white/15 bg-white/5 text-[#cfc7e2] hover:border-[#d18cff]/50'
+                  className={`cursor-pointer whitespace-nowrap rounded-full px-3 py-1.5 text-[11px] font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffe59e] ${
+                    active ? 'hud-btn-active' : 'hud-btn-glass'
                   }`}
                 >
-                  {opt.id === 'saiyaara' ? 'Saiyaara' : 'Rock On!!'}
+                  <span className="relative z-10">{opt.id === 'saiyaara' ? 'Saiyaara' : 'Rock On!!'}</span>
                 </button>
               );
             })}
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className={`inline-flex cursor-pointer items-center gap-1 rounded-full border px-3 py-1 text-[11px] font-medium transition-colors ${
-                mode === 'local'
-                  ? 'border-[#f5d583] bg-[#dfb45e]/26 text-[#fff5d9]'
-                  : 'border-white/15 bg-white/5 text-[#cfc7e2] hover:border-[#f5d583]/50'
+              className={`inline-flex cursor-pointer items-center gap-1 whitespace-nowrap rounded-full px-3 py-1.5 text-[11px] font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffe59e] ${
+                mode === 'local' ? 'hud-btn-active' : 'hud-btn-glass'
               }`}
             >
-              <Upload className="h-3 w-3" aria-hidden="true" />
-              <span>{localUrl ? 'Change MP3' : 'Load MP3'}</span>
+              <Upload className="relative z-10 h-3 w-3 text-[#ffe394]" aria-hidden="true" />
+              <span className="relative z-10">{localUrl ? 'Change MP3' : 'Load MP3'}</span>
             </button>
             <input
               ref={fileInputRef}
@@ -221,16 +221,24 @@ export function SoundTheatreModal({ isOpen, onClose }: SoundTheatreModalProps) {
                   <button
                     type="button"
                     onClick={() => setIsMuted((m) => !m)}
-                    className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-white/15 text-[#ddd6ee]"
+                    className="hud-btn-glass flex h-8 w-8 cursor-pointer items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffe59e]"
                   >
-                    {isMuted ? <VolumeX className="h-3.5 w-3.5" /> : <Volume2 className="h-3.5 w-3.5" />}
+                    {isMuted ? (
+                      <VolumeX className="relative z-10 h-3.5 w-3.5" />
+                    ) : (
+                      <Volume2 className="relative z-10 h-3.5 w-3.5" />
+                    )}
                   </button>
                   <button
                     type="button"
                     onClick={togglePlay}
-                    className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#f5d583]/70 bg-[#dfb45e]/26 text-[#fff6dc]"
+                    className="hud-btn-gold flex h-10 w-10 cursor-pointer items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffe59e]"
                   >
-                    {isPlaying ? <Pause className="h-4 w-4" /> : <Play className="ml-0.5 h-4 w-4" />}
+                    {isPlaying ? (
+                      <Pause className="relative z-10 h-4 w-4 text-[#ffe394]" />
+                    ) : (
+                      <Play className="relative z-10 ml-0.5 h-4 w-4 text-[#ffe394]" />
+                    )}
                   </button>
                 </div>
               </div>

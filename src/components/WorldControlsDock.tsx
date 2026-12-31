@@ -1,12 +1,14 @@
-import { Home, Mail, RotateCcw, Sparkles } from 'lucide-react';
+import { Heart, Home, Mail, RotateCcw, Sparkles } from 'lucide-react';
 import type { CelebrationPhase } from '@/src/types/experience';
 
 interface WorldControlsDockProps {
   celebrationPhase: CelebrationPhase;
   isHouseOpen: boolean;
   isLetterOpen: boolean;
+  isLoveMeActive: boolean;
   onOpenHouse: () => void;
   onOpenSmallLetter: () => void;
+  onToggleLoveMe: () => void;
   onReplayCharacters: () => void;
   onStartCountdown: () => void;
 }
@@ -16,14 +18,17 @@ interface WorldControlsDockProps {
  * - Prominent New Year 2027 Countdown trigger
  * - Direct press button to open "Our House" from anywhere on the island
  * - Direct press button to open "A Small Letter" right beside Our House
+ * - Romantic "Love Me" button that fills the sky with little hearts forming her face
  * - Compact icon-only Reset Couple button beside them
  */
 export function WorldControlsDock({
   celebrationPhase,
   isHouseOpen,
   isLetterOpen,
+  isLoveMeActive,
   onOpenHouse,
   onOpenSmallLetter,
+  onToggleLoveMe,
   onReplayCharacters,
   onStartCountdown,
 }: WorldControlsDockProps) {
@@ -34,42 +39,60 @@ export function WorldControlsDock({
         onClick={onStartCountdown}
         disabled={celebrationPhase === 'countdown'}
         title="Start the New Year 2027 countdown & fireworks finale"
-        className={`pointer-events-auto inline-flex h-11 cursor-pointer items-center gap-2 rounded-full border px-4 text-[11px] font-semibold tracking-[0.12em] uppercase shadow-[0_8px_28px_rgba(3,4,14,0.52)] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f1d18a]/80 ${
+        className={`pointer-events-auto inline-flex h-11 cursor-pointer items-center gap-2 whitespace-nowrap rounded-full px-4 text-[11px] font-semibold tracking-[0.12em] uppercase focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f1d18a]/85 ${
           celebrationPhase === 'countdown'
-            ? 'cursor-default border-[#f1d18a]/40 bg-[rgba(30,22,62,0.82)] text-[#ffe9b5]/85'
-            : 'border-[#f1d18a]/60 bg-gradient-to-r from-[#3a2168]/88 via-[#4f2c82]/88 to-[#2c2564]/88 text-[#fff6dc] hover:-translate-y-0.5 hover:border-[#ffe59e] hover:shadow-[0_0_26px_rgba(241,209,138,0.4)]'
+            ? 'hud-btn-active cursor-default opacity-90'
+            : 'hud-btn-gold'
         }`}
       >
-        <Sparkles className="h-3.5 w-3.5 text-[#ffe191]" strokeWidth={1.9} aria-hidden="true" />
-        <span>{celebrationPhase === 'countdown' ? 'Counting...' : 'Countdown'}</span>
+        <Sparkles className="relative z-10 h-3.5 w-3.5 text-[#ffe394]" strokeWidth={1.9} aria-hidden="true" />
+        <span className="relative z-10">{celebrationPhase === 'countdown' ? 'Counting...' : 'Countdown'}</span>
       </button>
 
       <button
         type="button"
         onClick={onOpenHouse}
         title={isHouseOpen ? 'Exit Our House' : 'Open Our House'}
-        className={`pointer-events-auto inline-flex h-11 cursor-pointer items-center gap-2 rounded-full border px-4 text-[11px] font-semibold tracking-[0.12em] uppercase shadow-[0_8px_28px_rgba(3,4,14,0.52)] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f5cf82]/80 ${
-          isHouseOpen
-            ? 'border-[#ffe19c] bg-gradient-to-r from-[#7c3b7a]/92 via-[#91427e]/92 to-[#3f2668]/92 text-[#fff8e6] shadow-[0_0_26px_rgba(245,207,130,0.42)]'
-            : 'border-[#f5cf82]/50 bg-[rgba(28,18,52,0.84)] text-[#fff1cf] hover:-translate-y-0.5 hover:border-[#ffe39a] hover:bg-[rgba(56,30,78,0.9)]'
+        className={`pointer-events-auto inline-flex h-11 cursor-pointer items-center gap-2 whitespace-nowrap rounded-full px-4 text-[11px] font-semibold tracking-[0.12em] uppercase focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f5cf82]/85 ${
+          isHouseOpen ? 'hud-btn-active' : 'hud-btn-glass'
         }`}
       >
-        <Home className="h-3.5 w-3.5 text-[#ffe19c]" strokeWidth={1.9} aria-hidden="true" />
-        <span>{isHouseOpen ? 'Exit House' : 'Our House'}</span>
+        <Home className="relative z-10 h-3.5 w-3.5 text-[#ffe19c]" strokeWidth={1.9} aria-hidden="true" />
+        <span className="relative z-10">{isHouseOpen ? 'Exit House' : 'Our House'}</span>
       </button>
 
       <button
         type="button"
         onClick={onOpenSmallLetter}
         title={isLetterOpen ? 'Close A Small Letter' : 'Write or read A Small Letter'}
-        className={`pointer-events-auto inline-flex h-11 cursor-pointer items-center gap-2 rounded-full border px-4 text-[11px] font-semibold tracking-[0.12em] uppercase shadow-[0_8px_28px_rgba(3,4,14,0.52)] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffb8d2]/80 ${
-          isLetterOpen
-            ? 'border-[#ffc3d8] bg-gradient-to-r from-[#8f3860]/94 via-[#a84472]/94 to-[#4a2662]/94 text-[#fff8f0] shadow-[0_0_26px_rgba(255,155,199,0.42)]'
-            : 'border-[#ffb8d2]/48 bg-[rgba(38,18,50,0.84)] text-[#ffe9f1] hover:-translate-y-0.5 hover:border-[#ffc8db] hover:bg-[rgba(82,32,68,0.9)]'
+        className={`pointer-events-auto inline-flex h-11 cursor-pointer items-center gap-2 whitespace-nowrap rounded-full px-4 text-[11px] font-semibold tracking-[0.12em] uppercase focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffb8d2]/85 ${
+          isLetterOpen ? 'hud-btn-active' : 'hud-btn-rose'
         }`}
       >
-        <Mail className="h-3.5 w-3.5 text-[#ffbad3]" strokeWidth={1.9} aria-hidden="true" />
-        <span>Small Letter</span>
+        <Mail className="relative z-10 h-3.5 w-3.5 text-[#ffcadc]" strokeWidth={1.9} aria-hidden="true" />
+        <span className="relative z-10">Small Letter</span>
+      </button>
+
+      <button
+        type="button"
+        onClick={onToggleLoveMe}
+        title={isLoveMeActive ? 'Close heart sky portrait' : 'Fill the sky with little hearts forming your face'}
+        className={`pointer-events-auto inline-flex h-11 cursor-pointer items-center gap-2 whitespace-nowrap rounded-full px-4 text-[11px] font-semibold tracking-[0.12em] uppercase focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff9ed0]/90 ${
+          isLoveMeActive
+            ? 'hud-btn-active shadow-[0_0_26px_rgba(255,118,184,0.62)]'
+            : 'hud-btn-rose shadow-[0_0_20px_rgba(255,118,184,0.38)]'
+        }`}
+      >
+        <Heart
+          className={`relative z-10 h-3.5 w-3.5 ${
+            isLoveMeActive
+              ? 'fill-[#ff6fb4] text-[#ffd4e8] animate-pulse'
+              : 'fill-[#ff8cc4]/80 text-[#ffd7e8]'
+          }`}
+          strokeWidth={1.9}
+          aria-hidden="true"
+        />
+        <span className="relative z-10">{isLoveMeActive ? 'Close Hearts' : 'Love Me'}</span>
       </button>
 
       <button
@@ -77,9 +100,9 @@ export function WorldControlsDock({
         onClick={onReplayCharacters}
         aria-label="Bring couple back to central plaza"
         title="Bring couple back to the central plaza"
-        className="pointer-events-auto flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/16 bg-[rgba(10,11,30,0.74)] text-[#dfd9ed] shadow-[0_8px_24px_rgba(3,4,14,0.45)] transition-colors duration-200 hover:border-[#dfb45e]/55 hover:bg-[rgba(22,19,52,0.86)] hover:text-[#ffe6a3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f1d18a]/75"
+        className="hud-btn-glass pointer-events-auto flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f1d18a]/80"
       >
-        <RotateCcw className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+        <RotateCcw className="relative z-10 h-4 w-4 text-[#f3dfb0]" strokeWidth={1.8} aria-hidden="true" />
       </button>
     </div>
   );

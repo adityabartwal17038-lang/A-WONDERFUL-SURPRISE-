@@ -230,7 +230,7 @@ export function CoupleControlsHUD({
 
   return (
     <>
-      {/* Bottom-left translucent virtual joystick */}
+      {/* Bottom-left translucent frosted-glass virtual joystick */}
       <div className="pointer-events-none fixed bottom-[calc(5.1rem+env(safe-area-inset-bottom))] left-3 z-20 sm:bottom-5 sm:left-5">
         <div
           ref={padRef}
@@ -240,20 +240,20 @@ export function CoupleControlsHUD({
           onPointerMove={handlePointerMove}
           onPointerUp={releasePointerStick}
           onPointerCancel={releasePointerStick}
-          className={`pointer-events-auto relative flex h-24 w-24 touch-none select-none items-center justify-center rounded-full border transition-colors sm:h-[112px] sm:w-[112px] ${
+          className={`pointer-events-auto relative flex h-24 w-24 touch-none select-none items-center justify-center rounded-full border backdrop-blur-xl transition-[border-color,box-shadow,background-color] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] sm:h-[112px] sm:w-[112px] ${
             isDragging
-              ? 'border-[#ffe29a]/75 bg-[rgba(24,28,68,0.5)] shadow-[0_0_28px_rgba(245,213,131,0.28)]'
-              : 'border-white/32 bg-[rgba(14,18,46,0.38)] shadow-[0_8px_28px_rgba(2,4,16,0.48)] hover:border-white/50'
+              ? 'border-[#ffe59e]/82 bg-[rgba(34,26,72,0.58)] shadow-[0_12px_34px_rgba(2,4,16,0.56),0_0_32px_rgba(245,213,131,0.36),inset_0_1px_0_rgba(255,248,224,0.34)]'
+              : 'border-[#f5d583]/34 bg-[rgba(18,16,48,0.48)] shadow-[0_10px_30px_rgba(2,4,16,0.5),inset_0_1px_0_rgba(255,246,220,0.22),inset_0_-1px_0_rgba(223,180,94,0.12)] hover:border-[#f5d583]/62 hover:shadow-[0_12px_34px_rgba(2,4,16,0.56),0_0_24px_rgba(245,213,131,0.22),inset_0_1px_0_rgba(255,248,224,0.28)]'
           }`}
         >
-          {/* Subtle inner guide ring */}
-          <div className="pointer-events-none h-11 w-11 rounded-full border border-white/15 sm:h-12 sm:w-12" />
-          {/* Movable thumb knob */}
+          {/* Subtle inner gold guide ring */}
+          <div className="pointer-events-none h-11 w-11 rounded-full border border-[#f5d583]/22 sm:h-12 sm:w-12" />
+          {/* Movable luminous thumb knob */}
           <div
-            className={`pointer-events-none absolute h-10 w-10 rounded-full border shadow-[0_4px_18px_rgba(4,6,22,0.55)] transition-transform duration-75 sm:h-11 sm:w-11 ${
+            className={`pointer-events-none absolute h-10 w-10 rounded-full border transition-[transform,border-color,box-shadow,background] duration-75 sm:h-11 sm:w-11 ${
               isDragging
-                ? 'border-[#fff1c2]/90 bg-[rgba(245,213,131,0.68)]'
-                : 'border-white/60 bg-[rgba(200,214,255,0.48)]'
+                ? 'border-[#fff2c8] bg-[radial-gradient(circle_at_35%_30%,rgba(255,244,206,0.92),rgba(223,180,94,0.72))] shadow-[0_4px_20px_rgba(4,6,22,0.58),0_0_18px_rgba(245,213,131,0.5)]'
+                : 'border-[#f5d583]/62 bg-[radial-gradient(circle_at_35%_30%,rgba(255,246,220,0.68),rgba(196,172,226,0.44))] shadow-[0_4px_18px_rgba(4,6,22,0.55),inset_0_1px_0_rgba(255,250,235,0.48)]'
             }`}
             style={{
               transform: `translate3d(${knobOffset.x}px, ${knobOffset.y}px, 0)`,
@@ -276,18 +276,16 @@ export function CoupleControlsHUD({
               type="button"
               aria-pressed={isActive}
               onClick={() => onToggleAction(id)}
-              className={`inline-flex h-10 min-w-[74px] cursor-pointer items-center justify-center gap-1.5 rounded-full border px-3.5 text-[11px] font-medium tracking-[0.06em] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffe39a] sm:h-11 sm:min-w-[92px] sm:px-4 sm:text-[12px] ${
-                isActive
-                  ? 'border-[#f5d583]/85 bg-gradient-to-r from-[#563390]/90 to-[#2d2568]/90 text-[#fff6dc] shadow-[0_0_22px_rgba(245,213,131,0.34)]'
-                  : 'border-white/24 bg-[rgba(12,15,40,0.72)] text-[#eae6f4] shadow-[0_8px_24px_rgba(2,4,16,0.45)] hover:border-[#f5d583]/55 hover:bg-[rgba(28,24,66,0.82)] hover:text-white'
+              className={`inline-flex h-10 min-w-[74px] cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-3.5 text-[11px] font-medium tracking-[0.06em] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffe39a] sm:h-11 sm:min-w-[94px] sm:px-4 sm:text-[12px] ${
+                isActive ? 'hud-btn-active' : 'hud-btn-glass'
               }`}
             >
               <Icon
-                className={`h-3.5 w-3.5 shrink-0 ${isActive ? 'text-[#ffe08d]' : 'text-[#c9c3e8]'}`}
+                className={`relative z-10 h-3.5 w-3.5 shrink-0 ${isActive ? 'text-[#ffe394]' : 'text-[#e8d7ad]'}`}
                 strokeWidth={1.85}
                 aria-hidden="true"
               />
-              <span>{label}</span>
+              <span className="relative z-10">{label}</span>
             </button>
           );
         })}

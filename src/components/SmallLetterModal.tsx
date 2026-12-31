@@ -118,7 +118,7 @@ export function SmallLetterModal({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative flex max-h-[90dvh] w-full max-w-2xl flex-col overflow-hidden rounded-3xl border border-[#f5d583]/45 bg-gradient-to-b from-[#1e143b] via-[#140e2d] to-[#0b091e] shadow-[0_30px_96px_rgba(0,0,0,0.88),0_0_55px_rgba(255,155,199,0.14)]"
+        className="hud-glass-strong relative flex max-h-[90dvh] w-full max-w-2xl flex-col overflow-hidden rounded-3xl"
       >
         {/* Header */}
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-5 py-4 sm:px-7">
@@ -137,17 +137,17 @@ export function SmallLetterModal({
               <button
                 type="button"
                 onClick={() => setMode(mode === 'read' ? 'write' : 'read')}
-                className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-full border border-[#f5d583]/50 bg-[#dfb45e]/16 px-4 text-[11px] font-semibold tracking-[0.12em] text-[#fff4d4] uppercase transition-colors hover:border-[#ffe59e] hover:bg-[#dfb45e]/28"
+                className="hud-btn-gold inline-flex h-10 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full px-4 text-[11px] font-semibold tracking-[0.12em] uppercase focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffe59e]"
               >
                 {mode === 'read' ? (
                   <>
-                    <PenLine className="h-3.5 w-3.5 text-[#ffd98e]" aria-hidden="true" />
-                    <span>Edit</span>
+                    <PenLine className="relative z-10 h-3.5 w-3.5 text-[#ffe394]" aria-hidden="true" />
+                    <span className="relative z-10">Edit</span>
                   </>
                 ) : (
                   <>
-                    <Mail className="h-3.5 w-3.5 text-[#ffd98e]" aria-hidden="true" />
-                    <span>Read</span>
+                    <Mail className="relative z-10 h-3.5 w-3.5 text-[#ffe394]" aria-hidden="true" />
+                    <span className="relative z-10">Read</span>
                   </>
                 )}
               </button>
@@ -156,9 +156,9 @@ export function SmallLetterModal({
               type="button"
               onClick={onClose}
               aria-label="Close A Small Letter"
-              className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/15 text-[#dfd9ed] transition-colors hover:border-[#f5d583]/60 hover:text-white"
+              className="hud-btn-glass flex h-10 w-10 cursor-pointer items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffe59e]"
             >
-              <X className="h-4 w-4" strokeWidth={1.85} />
+              <X className="relative z-10 h-4 w-4" strokeWidth={1.85} />
             </button>
           </div>
         </div>
@@ -299,17 +299,17 @@ export function SmallLetterModal({
               <button
                 type="button"
                 onClick={handleCopy}
-                className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-full border border-white/16 bg-white/5 px-4 text-[11px] font-medium tracking-[0.1em] text-[#e7e1f4] uppercase transition-colors hover:border-[#f5d583]/55 hover:text-white"
+                className="hud-btn-glass inline-flex h-10 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full px-4 text-[11px] font-medium tracking-[0.1em] uppercase focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffe59e]"
               >
                 {copied ? (
                   <>
-                    <Check className="h-3.5 w-3.5 text-[#8ef0b5]" aria-hidden="true" />
-                    <span>Copied</span>
+                    <Check className="relative z-10 h-3.5 w-3.5 text-[#8ef0b5]" aria-hidden="true" />
+                    <span className="relative z-10">Copied</span>
                   </>
                 ) : (
                   <>
-                    <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>Copy</span>
+                    <Copy className="relative z-10 h-3.5 w-3.5" aria-hidden="true" />
+                    <span className="relative z-10">Copy</span>
                   </>
                 )}
               </button>
@@ -325,10 +325,10 @@ export function SmallLetterModal({
                   setFrom('');
                   setMode('write');
                 }}
-                className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-full border border-white/12 px-3.5 text-[11px] font-medium tracking-[0.1em] text-[#cfc7e0] uppercase transition-colors hover:border-rose-300/45 hover:text-rose-200"
+                className="hud-btn-glass inline-flex h-10 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 text-[11px] font-medium tracking-[0.1em] uppercase hover:border-rose-300/60 hover:text-rose-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffe59e]"
               >
-                <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Clear</span>
+                <RotateCcw className="relative z-10 h-3.5 w-3.5" aria-hidden="true" />
+                <span className="relative z-10">Clear</span>
               </button>
             )}
           </div>
@@ -339,23 +339,23 @@ export function SmallLetterModal({
                 type="button"
                 onClick={handleSave}
                 disabled={!canSave}
-                className={`inline-flex h-10 items-center gap-1.5 rounded-full border px-5 text-[11px] font-semibold tracking-[0.14em] uppercase transition-all ${
+                className={`inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-full px-5 text-[11px] font-semibold tracking-[0.14em] uppercase focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffe59e] ${
                   canSave
-                    ? 'cursor-pointer border-[#ffd894] bg-gradient-to-r from-[#b84c73] via-[#d26183] to-[#c98842] text-[#fff9ee] shadow-[0_0_24px_rgba(255,155,190,0.4)] hover:brightness-110'
-                    : 'cursor-not-allowed border-white/12 bg-white/5 text-white/35'
+                    ? 'hud-btn-rose cursor-pointer'
+                    : 'cursor-not-allowed border border-white/12 bg-white/5 text-white/35'
                 }`}
               >
-                <Heart className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Save Letter</span>
+                <Heart className="relative z-10 h-3.5 w-3.5" aria-hidden="true" />
+                <span className="relative z-10">Save Letter</span>
               </button>
             ) : (
               <button
                 type="button"
                 onClick={() => setMode('write')}
-                className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-full border border-[#ffd894]/70 bg-gradient-to-r from-[#8f3860] to-[#68306e] px-5 text-[11px] font-semibold tracking-[0.14em] text-[#fff7e8] uppercase transition-all hover:brightness-110"
+                className="hud-btn-rose inline-flex h-10 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full px-5 text-[11px] font-semibold tracking-[0.14em] uppercase focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffe59e]"
               >
-                <PenLine className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Edit Letter</span>
+                <PenLine className="relative z-10 h-3.5 w-3.5" aria-hidden="true" />
+                <span className="relative z-10">Edit Letter</span>
               </button>
             )}
           </div>

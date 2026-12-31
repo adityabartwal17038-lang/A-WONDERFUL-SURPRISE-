@@ -36,23 +36,23 @@ const ICONS: Record<AttractionId, typeof Flame> = {
 
 const ACCENT_CLASSES: Record<AttractionId, string> = {
   bonfire:
-    'border-[#ffad62]/75 from-[#6d2d1d]/92 via-[#8c3d22]/92 to-[#4a223a]/92 shadow-[0_0_28px_rgba(255,148,72,0.38)]',
+    'border-[#ffbe76]/75 from-[#6d2d1d]/86 via-[#8c3d22]/86 to-[#4a223a]/88 shadow-[0_10px_30px_rgba(4,4,18,0.55),0_0_26px_rgba(255,156,78,0.34),inset_0_1px_0_rgba(255,244,218,0.32)] hover:border-[#ffe2a8] hover:shadow-[0_14px_36px_rgba(4,4,18,0.62),0_0_36px_rgba(255,176,96,0.48),inset_0_1px_0_rgba(255,250,234,0.48)]',
   theatre:
-    'border-[#db9bff]/75 from-[#432070]/92 via-[#60298c]/92 to-[#272059]/92 shadow-[0_0_28px_rgba(209,140,255,0.4)]',
+    'border-[#dfacff]/75 from-[#432070]/86 via-[#60298c]/86 to-[#272059]/88 shadow-[0_10px_30px_rgba(4,4,18,0.55),0_0_26px_rgba(209,140,255,0.36),inset_0_1px_0_rgba(255,244,226,0.32)] hover:border-[#f4d8ff] hover:shadow-[0_14px_36px_rgba(4,4,18,0.62),0_0_36px_rgba(220,162,255,0.5),inset_0_1px_0_rgba(255,250,238,0.48)]',
   gallery:
-    'border-[#f5d583]/75 from-[#4a371a]/92 via-[#614722]/92 to-[#2b204d]/92 shadow-[0_0_28px_rgba(245,213,131,0.38)]',
+    'border-[#f5d583]/78 from-[#4a371a]/86 via-[#614722]/86 to-[#2b204d]/88 shadow-[0_10px_30px_rgba(4,4,18,0.55),0_0_26px_rgba(245,213,131,0.36),inset_0_1px_0_rgba(255,248,224,0.36)] hover:border-[#ffe9a6] hover:shadow-[0_14px_36px_rgba(4,4,18,0.62),0_0_38px_rgba(245,213,131,0.5),inset_0_1px_0_rgba(255,250,236,0.52)]',
   wheel:
-    'border-[#ff9bd4]/75 from-[#5c235e]/92 via-[#7c2e78]/92 to-[#2c2564]/92 shadow-[0_0_28px_rgba(255,126,196,0.42)]',
+    'border-[#ffa8db]/78 from-[#5c235e]/86 via-[#7c2e78]/86 to-[#2c2564]/88 shadow-[0_10px_30px_rgba(4,4,18,0.55),0_0_28px_rgba(255,146,204,0.38),inset_0_1px_0_rgba(255,244,230,0.34)] hover:border-[#ffd7ec] hover:shadow-[0_14px_36px_rgba(4,4,18,0.62),0_0_38px_rgba(255,168,218,0.52),inset_0_1px_0_rgba(255,250,238,0.5)]',
   cruise:
-    'border-[#86dcff]/75 from-[#1a3a60]/92 via-[#1e5078]/92 to-[#232556]/92 shadow-[0_0_28px_rgba(117,214,255,0.38)]',
+    'border-[#9ee4ff]/78 from-[#1a3a60]/86 via-[#1e5078]/86 to-[#232556]/88 shadow-[0_10px_30px_rgba(4,4,18,0.55),0_0_26px_rgba(128,218,255,0.36),inset_0_1px_0_rgba(240,250,255,0.34)] hover:border-[#d1f3ff] hover:shadow-[0_14px_36px_rgba(4,4,18,0.62),0_0_38px_rgba(148,226,255,0.5),inset_0_1px_0_rgba(246,252,255,0.5)]',
   house:
-    'border-[#f5cf82]/75 from-[#4e2a5c]/92 via-[#6c3468]/92 to-[#2a2154]/92 shadow-[0_0_28px_rgba(245,207,130,0.4)]',
+    'border-[#f5d583]/78 from-[#4e2a5c]/86 via-[#6c3468]/86 to-[#2a2154]/88 shadow-[0_10px_30px_rgba(4,4,18,0.55),0_0_28px_rgba(245,213,131,0.36),inset_0_1px_0_rgba(255,248,224,0.36)] hover:border-[#ffe8a3] hover:shadow-[0_14px_36px_rgba(4,4,18,0.62),0_0_38px_rgba(245,213,131,0.5),inset_0_1px_0_rgba(255,250,236,0.52)]',
   heart_hug:
-    'border-[#ff9bd4]/85 from-[#7d215b]/94 via-[#b02f7a]/94 to-[#4a1c5c]/94 shadow-[0_0_32px_rgba(255,118,196,0.5)]',
+    'border-[#ffaad9]/82 from-[#7d215b]/88 via-[#b02f7a]/88 to-[#4a1c5c]/90 shadow-[0_10px_32px_rgba(4,4,18,0.56),0_0_30px_rgba(255,128,200,0.44),inset_0_1px_0_rgba(255,242,248,0.36)] hover:border-[#ffd6ec] hover:shadow-[0_14px_38px_rgba(4,4,18,0.64),0_0_40px_rgba(255,148,210,0.56),inset_0_1px_0_rgba(255,248,252,0.52)]',
   dance_floor:
-    'border-[#c49bff]/85 from-[#43217c]/94 via-[#7a2c94]/94 to-[#1f3b70]/94 shadow-[0_0_32px_rgba(196,130,255,0.48)]',
+    'border-[#cfabff]/82 from-[#43217c]/88 via-[#7a2c94]/88 to-[#1f3b70]/90 shadow-[0_10px_32px_rgba(4,4,18,0.56),0_0_30px_rgba(196,138,255,0.44),inset_0_1px_0_rgba(248,242,255,0.36)] hover:border-[#e9d6ff] hover:shadow-[0_14px_38px_rgba(4,4,18,0.64),0_0_40px_rgba(208,158,255,0.56),inset_0_1px_0_rgba(252,248,255,0.52)]',
   small_letter:
-    'border-[#ffbfd0]/85 from-[#6d244b]/94 via-[#8f3860]/94 to-[#3e215c]/94 shadow-[0_0_30px_rgba(255,155,199,0.45)]',
+    'border-[#ffc6d8]/82 from-[#6d244b]/88 via-[#8f3860]/88 to-[#3e215c]/90 shadow-[0_10px_32px_rgba(4,4,18,0.56),0_0_28px_rgba(255,168,204,0.4),inset_0_1px_0_rgba(255,244,248,0.36)] hover:border-[#ffe2b8] hover:shadow-[0_14px_38px_rgba(4,4,18,0.64),0_0_38px_rgba(255,188,214,0.52),inset_0_1px_0_rgba(255,250,242,0.52)]',
 };
 
 /**
@@ -87,36 +87,32 @@ export function AttractionPromptButton({
           <button
             type="button"
             onClick={() => onSetHouseActivity(houseActivity === 'sleep' ? 'none' : 'sleep')}
-            className={`inline-flex h-11 cursor-pointer items-center gap-2 rounded-full border px-4 text-[11px] font-semibold tracking-[0.12em] uppercase transition-all ${
-              houseActivity === 'sleep'
-                ? 'border-[#e6a4e8] bg-gradient-to-r from-[#7e3b8c] to-[#4a2b78] text-[#fff6fb] shadow-[0_0_24px_rgba(230,164,232,0.45)]'
-                : 'border-white/25 bg-[rgba(22,16,48,0.86)] text-[#eee6fa] hover:border-[#e6a4e8]/65'
+            className={`inline-flex h-11 cursor-pointer items-center gap-2 whitespace-nowrap rounded-full px-4 text-[11px] font-semibold tracking-[0.12em] uppercase focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f5d583]/85 ${
+              houseActivity === 'sleep' ? 'hud-btn-active' : 'hud-btn-glass'
             }`}
           >
-            <BedDouble className="h-4 w-4" aria-hidden="true" />
-            <span>{houseActivity === 'sleep' ? 'Wake Up' : 'Sleep Together'}</span>
+            <BedDouble className="relative z-10 h-4 w-4 text-[#f5d5e8]" aria-hidden="true" />
+            <span className="relative z-10">{houseActivity === 'sleep' ? 'Wake Up' : 'Sleep Together'}</span>
           </button>
 
           <button
             type="button"
             onClick={() => onSetHouseActivity(houseActivity === 'guitar' ? 'none' : 'guitar')}
-            className={`inline-flex h-11 cursor-pointer items-center gap-2 rounded-full border px-4 text-[11px] font-semibold tracking-[0.12em] uppercase transition-all ${
-              houseActivity === 'guitar'
-                ? 'border-[#ffe082] bg-gradient-to-r from-[#8c5220] to-[#5e2c52] text-[#fff6dc] shadow-[0_0_24px_rgba(255,210,115,0.45)]'
-                : 'border-white/25 bg-[rgba(22,16,48,0.86)] text-[#eee6fa] hover:border-[#ffe082]/65'
+            className={`inline-flex h-11 cursor-pointer items-center gap-2 whitespace-nowrap rounded-full px-4 text-[11px] font-semibold tracking-[0.12em] uppercase focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f5d583]/85 ${
+              houseActivity === 'guitar' ? 'hud-btn-active' : 'hud-btn-glass'
             }`}
           >
-            <Guitar className="h-4 w-4" aria-hidden="true" />
-            <span>{houseActivity === 'guitar' ? 'Stop Guitar' : 'Play Guitar'}</span>
+            <Guitar className="relative z-10 h-4 w-4 text-[#ffe396]" aria-hidden="true" />
+            <span className="relative z-10">{houseActivity === 'guitar' ? 'Stop Guitar' : 'Play Guitar'}</span>
           </button>
 
           <button
             type="button"
             onClick={() => onTrigger('house')}
-            className="inline-flex h-11 cursor-pointer items-center gap-1.5 rounded-full border border-white/20 bg-[rgba(12,13,34,0.84)] px-4 text-[11px] font-medium tracking-[0.1em] text-[#dcd6eb] uppercase hover:border-white/45 hover:text-white"
+            className="hud-btn-glass inline-flex h-11 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full px-4 text-[11px] font-medium tracking-[0.1em] uppercase focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f5d583]/80"
           >
-            <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Exit House</span>
+            <LogOut className="relative z-10 h-3.5 w-3.5 text-[#ebd8ae]" aria-hidden="true" />
+            <span className="relative z-10">Exit House</span>
           </button>
         </div>
       </div>
@@ -144,7 +140,7 @@ export function AttractionPromptButton({
           <button
             type="button"
             onClick={() => onTrigger('wheel')}
-            className={`pointer-events-auto inline-flex h-12 cursor-pointer items-center gap-2.5 rounded-full border bg-gradient-to-r px-6 text-[12px] font-semibold tracking-[0.14em] text-[#fff8e6] uppercase transition-all duration-200 hover:-translate-y-0.5 hover:brightness-110 ${ACCENT_CLASSES.wheel}`}
+            className={`pointer-events-auto inline-flex h-12 cursor-pointer items-center gap-2.5 whitespace-nowrap rounded-full border bg-gradient-to-r px-6 text-[12px] font-semibold tracking-[0.14em] text-[#fff8e6] uppercase backdrop-blur-xl transition-[transform,border-color,box-shadow,filter] duration-[220ms] ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:brightness-110 active:translate-y-0 active:scale-[0.975] ${ACCENT_CLASSES.wheel}`}
           >
             <Sparkles className="h-4 w-4 shrink-0" strokeWidth={1.9} aria-hidden="true" />
             <span>{def.activeLabel}</span>
@@ -177,7 +173,7 @@ export function AttractionPromptButton({
       <button
         type="button"
         onClick={() => onTrigger(targetId)}
-        className={`pointer-events-auto inline-flex h-12 cursor-pointer items-center gap-2.5 rounded-full border bg-gradient-to-r px-6 text-[12px] font-semibold tracking-[0.14em] text-[#fff8e6] uppercase transition-all duration-100 hover:-translate-y-0.5 hover:brightness-110 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffe39a] ${ACCENT_CLASSES[targetId]}`}
+        className={`pointer-events-auto inline-flex h-12 cursor-pointer items-center gap-2.5 whitespace-nowrap rounded-full border bg-gradient-to-r px-6 text-[12px] font-semibold tracking-[0.14em] text-[#fff8e6] uppercase backdrop-blur-xl transition-[transform,border-color,box-shadow,filter] duration-[220ms] ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:brightness-110 active:translate-y-0 active:scale-[0.975] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffe39a] ${ACCENT_CLASSES[targetId]}`}
       >
         <Icon className="h-4 w-4 shrink-0" strokeWidth={1.9} aria-hidden="true" />
         <span>{label}</span>

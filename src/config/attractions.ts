@@ -191,3 +191,10 @@ export const TUM_HO_TOH_SONGS: readonly TheatreSongOption[] = [
     youtubeId: 'poYtscS7bto',
   },
 ];
+
+/** Background romantic soundtrack ("Ishq Wala Love" — local MP3, no YouTube/Google needed) */
+export const ISHQ_WALA_LOVE_MP3 = {
+  title: 'Ishq Wala Love',
+  subtitle: 'Vishal-Shekhar · Salim Merchant, Neeti Mohan & Shekhar',
+  src: '/assets/aistudio/Ishq_Wala_Love_-_Vishal-Shekhar__Lyrics___7clouds_Hindi_37afe885.mp3',
+} as const;

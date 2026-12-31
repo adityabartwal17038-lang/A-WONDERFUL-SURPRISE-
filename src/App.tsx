@@ -3,6 +3,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import { useCallback, useEffect, useState } from 'react';
+import { Heart, X } from 'lucide-react';
 import {
   AtmosphericBackdrop,
   AttractionPromptButton,
@@ -89,6 +91,34 @@ export default function App() {
     useSampleWish,
   } = useSmallLetter();
 
+  const [isLoveMeActive, setIsLoveMeActive] = useState(false);
+  const [loveMeTriggerId, setLoveMeTriggerId] = useState(0);
+  const [musicAutoStartId, setMusicAutoStartId] = useState(0);
+
+  const handleEnterWithMusic = useCallback(() => {
+    setMusicAutoStartId((n) => n + 1);
+    enterExperience();
+  }, [enterExperience]);
+
+  const handleToggleLoveMe = useCallback(() => {
+    setIsLoveMeActive((prev) => {
+      const next = !prev;
+      if (next) {
+        setLoveMeTriggerId((id) => id + 1);
+      }
+      return next;
+    });
+  }, []);
+
+  useEffect(() => {
+    if (!isLoveMeActive) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsLoveMeActive(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [isLoveMeActive]);
+
   const isInWorld = phase === 'world';
   const isCinematic = phase === 'entering';
   const isModalOpen =
@@ -114,6 +144,8 @@ export default function App() {
         hasSavedLetter={hasSavedBody}
         onOpenSmallLetter={() => triggerAttraction('small_letter')}
         crackerBurstId={wheelCrackerBurstId}
+        isLoveMeActive={isLoveMeActive}
+        loveMeTriggerId={loveMeTriggerId}
         galleryPhotos={allPhotos}
         onOpenGalleryAtIndex={openGalleryAtIndex}
         celebrationPhase={celebrationPhase}
@@ -134,8 +166,11 @@ export default function App() {
         isInWorld={isInWorld || isCinematic}
       />
 
-      {/* Accessible top-right music control */}
-      <AudioPlayerControl />
+      {/* Accessible top-right music control playing Ishq Wala Love from the start */}
+      <AudioPlayerControl
+        autoStartId={musicAutoStartId}
+        isTheatreOpen={isInWorld && activeAttraction === 'theatre'}
+      />
 
       {/* Stage 1 opening intro screen (fades smoothly out as the drone descends) */}
       {phase !== 'world' && (
@@ -143,7 +178,7 @@ export default function App() {
           phase={phase}
           isIntroReady={isIntroReady}
           loadingProgress={loadingProgress}
-          onEnter={enterExperience}
+          onEnter={handleEnterWithMusic}
         />
       )}
 
@@ -167,17 +202,55 @@ export default function App() {
         />
       )}
 
-      {/* Relocated top-left Countdown button, Our House press button & compact couple reset icon */}
+      {/* Top-left Countdown, Our House, Small Letter, Love Me sky hearts & couple reset */}
       {isInWorld && (
         <WorldControlsDock
           celebrationPhase={celebrationPhase}
           isHouseOpen={activeAttraction === 'house'}
           isLetterOpen={activeAttraction === 'small_letter'}
-          onOpenHouse={() => triggerAttraction('house')}
-          onOpenSmallLetter={() => triggerAttraction('small_letter')}
-          onReplayCharacters={replayCharacters}
-          onStartCountdown={startCountdown}
+          isLoveMeActive={isLoveMeActive}
+          onOpenHouse={() => {
+            setIsLoveMeActive(false);
+            triggerAttraction('house');
+          }}
+          onOpenSmallLetter={() => {
+            setIsLoveMeActive(false);
+            triggerAttraction('small_letter');
+          }}
+          onToggleLoveMe={handleToggleLoveMe}
+          onReplayCharacters={() => {
+            setIsLoveMeActive(false);
+            replayCharacters();
+          }}
+          onStartCountdown={() => {
+            setIsLoveMeActive(false);
+            startCountdown();
+          }}
         />
+      )}
+
+      {/* Subtle romantic bottom pill while the little-hearts sky portrait is open */}
+      {isInWorld && isLoveMeActive && !isModalOpen && (
+        <div className="pointer-events-none fixed bottom-6 left-1/2 z-30 flex -translate-x-1/2 items-center gap-2 sm:bottom-8">
+          <div className="hud-glass-strong pointer-events-auto inline-flex items-center gap-3 rounded-full border-[#ff9ece]/40 px-5 py-2.5 shadow-[0_0_30px_rgba(255,118,184,0.38)]">
+            <Heart
+              className="h-4 w-4 shrink-0 fill-[#ff78bc] text-[#ffd4e8] animate-pulse"
+              strokeWidth={1.8}
+              aria-hidden="true"
+            />
+            <span className="font-display text-[15px] italic tracking-[0.04em] text-[#ffeaf3]">
+              Every little heart holds you
+            </span>
+            <button
+              type="button"
+              onClick={() => setIsLoveMeActive(false)}
+              aria-label="Close heart sky portrait"
+              className="hud-btn-glass ml-1 flex h-7 w-7 cursor-pointer items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff9ed0]"
+            >
+              <X className="relative z-10 h-3.5 w-3.5 text-[#ffd9e8]" strokeWidth={2} />
+            </button>
+          </div>
+        </div>
       )}
 
       {/* Cinematic GET READY 10..1 countdown & HAPPY NEW YEAR 2027 finale typography */}
@@ -194,6 +267,7 @@ export default function App() {
       {/* Interactive gift prompt, gilded letter, gallery strip, photo viewer & finale */}
       {isInWorld &&
         !isModalOpen &&
+        !isLoveMeActive &&
         !nearbyAttraction &&
         activeAttraction !== 'wheel' &&
         activeAttraction !== 'house' &&
@@ -215,7 +289,7 @@ export default function App() {
         )}
 
       {/* Contextual proximity button when near Bonfire, Sound Theatre, Gallery, Giant Wheel, Cruise Pier, or House */}
-      {isInWorld && !isModalOpen && celebrationPhase !== 'countdown' && (
+      {isInWorld && !isModalOpen && !isLoveMeActive && celebrationPhase !== 'countdown' && (
         <AttractionPromptButton
           nearbyAttraction={nearbyAttraction}
           activeAttraction={activeAttraction}
@@ -237,6 +311,7 @@ export default function App() {
           selectedPhotoIndex={selectedPhotoIndex}
           forceHidden={
             isModalOpen ||
+            isLoveMeActive ||
             activeAttraction === 'wheel' ||
             activeAttraction === 'house' ||
             activeAttraction === 'cruise'

@@ -15,6 +15,7 @@ import {
   BonfireArea,
   CozyHouse,
   GiantWheel,
+  LoveMeSkyPortrait,
   LovePandaSkyBurst,
   LuxuryCruiseShip,
   PhotoGalleryPavilion,
@@ -45,6 +46,8 @@ interface IslandWorldProps {
   hasSavedLetter?: boolean;
   onOpenSmallLetter?: () => void;
   crackerBurstId?: number;
+  isLoveMeActive?: boolean;
+  loveMeTriggerId?: number;
   galleryPhotos: readonly GalleryPhotoItem[];
   onOpenGalleryAtIndex?: (idx: number) => void;
   celebrationPhase?: CelebrationPhase;
@@ -75,6 +78,8 @@ export function IslandWorld({
   hasSavedLetter = false,
   onOpenSmallLetter,
   crackerBurstId = 0,
+  isLoveMeActive = false,
+  loveMeTriggerId = 0,
   galleryPhotos,
   onOpenGalleryAtIndex,
   celebrationPhase = 'idle',
@@ -173,6 +178,11 @@ export function IslandWorld({
         seatWorldPosRef={wheelSeatWorldPosRef}
       />
       <LovePandaSkyBurst active={activeAttraction === 'wheel'} burstId={crackerBurstId} />
+      <LoveMeSkyPortrait
+        active={isLoveMeActive}
+        triggerId={loveMeTriggerId}
+        isMobile={isMobile}
+      />
       <LuxuryCruiseShip
         isSailing={activeAttraction === 'cruise'}
         deckPoseRef={cruiseDeckPoseRef}

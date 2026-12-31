@@ -32,14 +32,14 @@ export function CinematicOverlay({
           <span className="truncate font-medium">{scene.title}</span>
         </div>
 
-        <div className="relative h-[1.5px] w-40 overflow-hidden rounded-full bg-white/15 sm:w-56">
+        <div className="relative h-[2px] w-40 overflow-hidden rounded-full bg-white/15 shadow-[0_0_12px_rgba(241,209,138,0.18)] sm:w-56">
           <div
             ref={progressBarElRef}
             className="h-full w-full origin-left rounded-full will-change-transform"
             style={{
               transform: 'scaleX(0)',
               background:
-                'linear-gradient(90deg, rgba(145,116,255,0.85) 0%, #dfb45e 65%, #fae8be 100%)',
+                'linear-gradient(90deg, rgba(145,116,255,0.88) 0%, #dfb45e 62%, #fff1c9 100%)',
             }}
           />
         </div>
@@ -49,10 +49,10 @@ export function CinematicOverlay({
       <button
         type="button"
         onClick={onSkip}
-        className="pointer-events-auto inline-flex h-10 shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-full border border-white/18 bg-[rgba(8,10,28,0.72)] px-4 text-[11px] font-medium uppercase tracking-[0.16em] text-[#ebe6f2] shadow-[0_8px_24px_rgba(2,3,12,0.45)] transition-all duration-200 hover:border-[#dfb45e]/60 hover:bg-[rgba(20,18,48,0.88)] hover:text-[#f9e9bd] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f1d18a]/75 focus-visible:ring-offset-2 focus-visible:ring-offset-[#050615]"
+        className="hud-btn-glass pointer-events-auto inline-flex h-10 shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-full px-4 text-[11px] font-medium uppercase tracking-[0.16em] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f1d18a]/80 focus-visible:ring-offset-2 focus-visible:ring-offset-[#050615]"
       >
-        <span>{EXPERIENCE_COPY.skipLabel}</span>
-        <FastForward className="h-3.5 w-3.5 text-[#f1d18a]" strokeWidth={1.75} aria-hidden="true" />
+        <span className="relative z-10">{EXPERIENCE_COPY.skipLabel}</span>
+        <FastForward className="relative z-10 h-3.5 w-3.5 text-[#ffe394]" strokeWidth={1.8} aria-hidden="true" />
       </button>
     </div>
   );

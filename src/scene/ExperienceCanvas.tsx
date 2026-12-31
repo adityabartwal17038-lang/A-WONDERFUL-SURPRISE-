@@ -37,6 +37,8 @@ interface ExperienceCanvasProps {
   hasSavedLetter: boolean;
   onOpenSmallLetter: () => void;
   crackerBurstId: number;
+  isLoveMeActive: boolean;
+  loveMeTriggerId: number;
   galleryPhotos: readonly GalleryPhotoItem[];
   onOpenGalleryAtIndex: (idx: number) => void;
   celebrationPhase: CelebrationPhase;
@@ -96,6 +98,8 @@ export function ExperienceCanvas({
   hasSavedLetter,
   onOpenSmallLetter,
   crackerBurstId,
+  isLoveMeActive,
+  loveMeTriggerId,
   galleryPhotos,
   onOpenGalleryAtIndex,
   celebrationPhase,
@@ -226,6 +230,7 @@ export function ExperienceCanvas({
             finaleBurstId={finaleBurstId}
             surprisePhase={surprisePhase}
             activeAttraction={activeAttraction}
+            isLoveMeActive={isLoveMeActive}
             pointerRef={pointerRef}
             coupleControlRef={coupleControlRef}
             cruiseDeckPoseRef={cruiseDeckPoseRef}
@@ -256,6 +261,8 @@ export function ExperienceCanvas({
             hasSavedLetter={hasSavedLetter}
             onOpenSmallLetter={onOpenSmallLetter}
             crackerBurstId={crackerBurstId}
+            isLoveMeActive={isLoveMeActive}
+            loveMeTriggerId={loveMeTriggerId}
             galleryPhotos={galleryPhotos}
             onOpenGalleryAtIndex={onOpenGalleryAtIndex}
             celebrationPhase={celebrationPhase}

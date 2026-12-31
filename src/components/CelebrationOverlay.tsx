@@ -128,19 +128,19 @@ export function CelebrationOverlay({
             <button
               type="button"
               onClick={onReplayCountdown}
-              className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full border border-[#f1d18a]/45 bg-[rgba(12,11,34,0.72)] px-4 text-[11px] font-medium tracking-[0.12em] text-[#fff1c9] uppercase transition-colors hover:border-[#f1d18a]/75 hover:bg-[rgba(28,22,64,0.85)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f1d18a]/75"
+              className="hud-btn-gold inline-flex h-10 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full px-4 text-[11px] font-semibold tracking-[0.12em] uppercase focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f1d18a]/85"
             >
-              <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
-              <span>Replay Countdown</span>
+              <RotateCcw className="relative z-10 h-3.5 w-3.5 text-[#ffe394]" strokeWidth={1.85} aria-hidden="true" />
+              <span className="relative z-10">Replay Countdown</span>
             </button>
             <button
               type="button"
               onClick={onDismissBanner}
               aria-label="Hide banner to view fireworks"
-              className="inline-flex h-9 cursor-pointer items-center gap-1 rounded-full border border-white/18 bg-[rgba(10,11,30,0.68)] px-3.5 text-[11px] font-medium tracking-[0.1em] text-[#d5cfe4] uppercase transition-colors hover:border-white/38 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f1d18a]/75"
+              className="hud-btn-glass inline-flex h-10 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full px-4 text-[11px] font-medium tracking-[0.1em] uppercase focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f1d18a]/80"
             >
-              <X className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
-              <span>View Sky</span>
+              <X className="relative z-10 h-3.5 w-3.5" strokeWidth={1.8} aria-hidden="true" />
+              <span className="relative z-10">View Sky</span>
             </button>
           </div>
         </div>

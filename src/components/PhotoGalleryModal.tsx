@@ -81,7 +81,7 @@ export function PhotoGalleryModal({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative flex max-h-[88dvh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl border border-[#f5d583]/42 bg-gradient-to-b from-[#171238] via-[#110d2a] to-[#0a081d] shadow-[0_28px_90px_rgba(0,0,0,0.88)]"
+        className="hud-glass-strong relative flex max-h-[88dvh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl"
       >
         {/* Header */}
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-6 py-4 sm:px-7">
@@ -99,10 +99,10 @@ export function PhotoGalleryModal({
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-full border border-[#f5d583]/65 bg-[#dfb45e]/22 px-4 text-[11px] font-semibold tracking-[0.1em] text-[#fff6dc] uppercase transition-colors hover:border-[#ffe59e] hover:bg-[#dfb45e]/34"
+              className="hud-btn-gold inline-flex h-10 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full px-4 text-[11px] font-semibold tracking-[0.1em] uppercase focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffe59e]"
             >
-              <Plus className="h-4 w-4 text-[#ffe08d]" strokeWidth={2} aria-hidden="true" />
-              <span>Add Photos</span>
+              <Plus className="relative z-10 h-4 w-4 text-[#ffe394]" strokeWidth={2} aria-hidden="true" />
+              <span className="relative z-10">Add Photos</span>
             </button>
             <input
               ref={fileInputRef}
@@ -116,9 +116,9 @@ export function PhotoGalleryModal({
               type="button"
               onClick={onClose}
               aria-label="Close photo gallery"
-              className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/15 text-[#dfd9ed] transition-colors hover:border-[#f5d583]/60 hover:text-white"
+              className="hud-btn-glass flex h-10 w-10 cursor-pointer items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffe59e]"
             >
-              <X className="h-4 w-4" strokeWidth={1.85} />
+              <X className="relative z-10 h-4 w-4" strokeWidth={1.85} />
             </button>
           </div>
         </div>
@@ -185,16 +185,18 @@ export function PhotoGalleryModal({
                     onClick={() =>
                       setSelectedIdx((selectedIdx - 1 + photos.length) % photos.length)
                     }
-                    className="inline-flex h-9 cursor-pointer items-center gap-1 rounded-full border border-white/15 px-3 text-[11px] text-[#dfd9ed] hover:border-[#f5d583]/50"
+                    className="hud-btn-glass inline-flex h-9 cursor-pointer items-center gap-1 whitespace-nowrap rounded-full px-3.5 text-[11px] font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffe59e]"
                   >
-                    <ChevronLeft className="h-4 w-4" /> Prev
+                    <ChevronLeft className="relative z-10 h-4 w-4" />
+                    <span className="relative z-10">Prev</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => setSelectedIdx((selectedIdx + 1) % photos.length)}
-                    className="inline-flex h-9 cursor-pointer items-center gap-1 rounded-full border border-white/15 px-3 text-[11px] text-[#dfd9ed] hover:border-[#f5d583]/50"
+                    className="hud-btn-glass inline-flex h-9 cursor-pointer items-center gap-1 whitespace-nowrap rounded-full px-3.5 text-[11px] font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffe59e]"
                   >
-                    Next <ChevronRight className="h-4 w-4" />
+                    <span className="relative z-10">Next</span>
+                    <ChevronRight className="relative z-10 h-4 w-4" />
                   </button>
                 </div>
 
@@ -206,7 +208,7 @@ export function PhotoGalleryModal({
                         onRemovePhoto(activePhoto.id);
                         setSelectedIdx(null);
                       }}
-                      className="inline-flex h-9 cursor-pointer items-center gap-1 rounded-full border border-rose-400/35 bg-rose-500/15 px-3 text-[11px] text-rose-200 hover:bg-rose-500/25"
+                      className="inline-flex h-9 cursor-pointer items-center gap-1 rounded-full border border-rose-400/40 bg-rose-500/18 px-3.5 text-[11px] font-medium text-rose-200 transition-colors hover:border-rose-300/70 hover:bg-rose-500/28"
                     >
                       <Trash2 className="h-3.5 w-3.5" /> Delete
                     </button>
@@ -214,9 +216,9 @@ export function PhotoGalleryModal({
                   <button
                     type="button"
                     onClick={() => setSelectedIdx(null)}
-                    className="inline-flex h-9 cursor-pointer items-center rounded-full border border-white/15 px-3.5 text-[11px] text-[#dfd9ed] hover:border-white/40"
+                    className="hud-btn-glass inline-flex h-9 cursor-pointer items-center whitespace-nowrap rounded-full px-3.5 text-[11px] font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffe59e]"
                   >
-                    All Photos
+                    <span className="relative z-10">All Photos</span>
                   </button>
                 </div>
               </div>
@@ -230,7 +232,7 @@ export function PhotoGalleryModal({
                   key={photo.id}
                   type="button"
                   onClick={() => setSelectedIdx(idx)}
-                  className="group relative aspect-[4/5] cursor-pointer overflow-hidden rounded-2xl border border-[#f5d583]/28 bg-[#18133b] text-left transition-transform hover:-translate-y-0.5 hover:border-[#ffe59e]/75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffe39a]"
+                  className="group relative aspect-[4/5] cursor-pointer overflow-hidden rounded-2xl border border-[#f5d583]/34 bg-[#18133b] text-left shadow-[0_8px_24px_rgba(2,3,14,0.45)] transition-[transform,border-color,box-shadow] duration-250 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:border-[#ffe59e] hover:shadow-[0_14px_34px_rgba(2,3,14,0.58),0_0_24px_rgba(245,213,131,0.3)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffe39a]"
                 >
                   <img
                     src={photo.imageUrl}

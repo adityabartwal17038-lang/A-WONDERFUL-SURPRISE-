@@ -29,6 +29,7 @@ interface CameraRigProps {
   finaleBurstId: number;
   surprisePhase: SurprisePhase;
   activeAttraction: AttractionId | null;
+  isLoveMeActive: boolean;
   pointerRef: RefObject<PointerParallax>;
   coupleControlRef: RefObject<CoupleControlState>;
   cruiseDeckPoseRef: RefObject<CruiseDeckPose>;
@@ -162,6 +163,7 @@ export function CameraRig({
   finaleBurstId,
   surprisePhase,
   activeAttraction,
+  isLoveMeActive,
   pointerRef,
   coupleControlRef,
   cruiseDeckPoseRef,
@@ -179,6 +181,7 @@ export function CameraRig({
   const prevFinaleBurstRef = useRef<number>(finaleBurstId);
   const prevSurpriseRef = useRef<SurprisePhase>(surprisePhase);
   const prevAttractionRef = useRef<AttractionId | null>(activeAttraction);
+  const prevLoveMeRef = useRef<boolean>(isLoveMeActive);
   const prevCouplePosRef = useRef<{ x: number; y: number; z: number; initialized: boolean }>({
     x: 0,
     y: 0,
@@ -994,6 +997,132 @@ export function CameraRig({
     };
   }, [activeAttraction, phase, camera]);
 
+  // Smooth sky-gaze glide when the "Love Me" little-hearts portrait opens in the night sky
+  useEffect(() => {
+    const prev = prevLoveMeRef.current;
+    prevLoveMeRef.current = isLoveMeActive;
+    if (phase !== 'world' || prev === isLoveMeActive) return;
+
+    killActiveTween();
+    prevCouplePosRef.current.initialized = false;
+    prevShipPosRef.current.initialized = false;
+
+    const mobile = isMobileRef.current;
+    const startPos = { x: camera.position.x, y: camera.position.y, z: camera.position.z };
+    const startLook = controlsRef.current
+      ? {
+          x: controlsRef.current.target.x,
+          y: controlsRef.current.target.y,
+          z: controlsRef.current.target.z,
+        }
+      : { x: 0, y: 3, z: 0 };
+    const fovState = { value: camera instanceof THREE.PerspectiveCamera ? camera.fov : 48 };
+
+    let targetPos = { x: 0, y: 14.2, z: 6.2 };
+    let targetLook = { x: 0, y: 22.4, z: -28 };
+    let targetFov = mobile ? 56 : 50;
+
+    if (isLoveMeActive) {
+      setAllowSkyLook(true);
+      if (controlsRef.current) {
+        controlsRef.current.maxPolarAngle = Math.PI * 0.72;
+        controlsRef.current.maxDistance = mobile ? 48 : 42;
+      }
+      targetPos = mobile ? { x: 0, y: 15.2, z: 12.6 } : { x: 0, y: 14.2, z: 6.2 };
+      targetLook = { x: 0, y: 22.4, z: -28 };
+      targetFov = mobile ? 56 : 50;
+    } else {
+      const plaza = getCameraPreset('plaza', mobile);
+      const ctrl = coupleControlRef.current;
+      targetPos = {
+        x: ctrl.worldX + (mobile ? 1.2 : 1.0),
+        y: ctrl.worldY + (mobile ? 6.45 : 6.1),
+        z: ctrl.worldZ + (mobile ? 12.2 : 10.6),
+      };
+      targetLook = { x: ctrl.worldX, y: ctrl.worldY + 1.35, z: ctrl.worldZ };
+      targetFov = plaza.fov;
+    }
+
+    isAnimatingRef.current = true;
+    const controls = controlsRef.current;
+    if (controls) {
+      controls.enableDamping = false;
+    }
+    const tl = gsap.timeline({
+      onComplete: () => {
+        prevCouplePosRef.current.initialized = false;
+        prevShipPosRef.current.initialized = false;
+        if (!isLoveMeActive && activeAttraction !== 'wheel') {
+          setAllowSkyLook(false);
+        }
+        if (controlsRef.current) {
+          controlsRef.current.target.set(targetLook.x, targetLook.y, targetLook.z);
+          controlsRef.current.update();
+          controlsRef.current.enableDamping = true;
+        }
+        isAnimatingRef.current = false;
+        tweenRef.current = null;
+      },
+    });
+
+    tl.to(
+      startPos,
+      {
+        x: targetPos.x,
+        y: targetPos.y,
+        z: targetPos.z,
+        duration: isLoveMeActive ? 1.35 : 1.05,
+        ease: 'power2.inOut',
+        onUpdate: () => {
+          camera.position.set(startPos.x, startPos.y, startPos.z);
+        },
+      },
+      0,
+    )
+      .to(
+        startLook,
+        {
+          x: targetLook.x,
+          y: targetLook.y,
+          z: targetLook.z,
+          duration: isLoveMeActive ? 1.35 : 1.05,
+          ease: 'power2.inOut',
+          onUpdate: () => {
+            if (controlsRef.current) {
+              controlsRef.current.target.set(startLook.x, startLook.y, startLook.z);
+              controlsRef.current.update();
+            } else {
+              camera.lookAt(startLook.x, startLook.y, startLook.z);
+            }
+          },
+        },
+        0,
+      )
+      .to(
+        fovState,
+        {
+          value: targetFov,
+          duration: isLoveMeActive ? 1.35 : 1.05,
+          ease: 'power2.inOut',
+          onUpdate: () => {
+            if (camera instanceof THREE.PerspectiveCamera) {
+              camera.fov = fovState.value;
+              camera.updateProjectionMatrix();
+            }
+          },
+        },
+        0,
+      );
+
+    tweenRef.current = tl;
+    return () => {
+      if (controlsRef.current) {
+        controlsRef.current.enableDamping = true;
+      }
+      killActiveTween();
+    };
+  }, [isLoveMeActive, phase, camera, activeAttraction, coupleControlRef]);
+
   // Subtle ambient parallax strictly on Stage 1 intro screen + smooth couple/cruise follow in 'world'
   useFrame((state, rawDelta) => {
     // Follow Leo & Maya smoothly as they walk OR sail aboard the luxury cruise around the island
@@ -1043,7 +1172,7 @@ export function CameraRig({
         const dz = ctrl.worldZ - prev.z;
         const jumpSq = dx * dx + dy * dy + dz * dz;
 
-        if (!isAnimatingRef.current && activeAttraction !== 'wheel' && jumpSq > 1e-8 && jumpSq < 4.0) {
+        if (!isAnimatingRef.current && activeAttraction !== 'wheel' && !isLoveMeActive && jumpSq > 1e-8 && jumpSq < 4.0) {
           camera.position.x += dx;
           camera.position.y += dy;
           camera.position.z += dz;
@@ -1096,10 +1225,13 @@ export function CameraRig({
   });
 
   const handleControlsStart = () => {
+    if (controlsRef.current) {
+      controlsRef.current.enableDamping = true;
+    }
     killActiveTween();
     prevCouplePosRef.current.initialized = false;
     prevShipPosRef.current.initialized = false;
-    if (allowSkyLook && activeAttraction !== 'wheel') {
+    if (allowSkyLook && activeAttraction !== 'wheel' && !isLoveMeActive) {
       setAllowSkyLook(false);
     }
   };

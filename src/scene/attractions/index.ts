@@ -5,5 +5,6 @@ export { GiantWheel } from './GiantWheel';
 export { LuxuryCruiseShip } from './LuxuryCruiseShip';
 export { CozyHouse } from './CozyHouse';
 export { LovePandaSkyBurst } from './LovePandaSkyBurst';
+export { LoveMeSkyPortrait } from './LoveMeSkyPortrait';
 export { RomanticIslandDecor } from './RomanticIslandDecor';
 export { SmallLetterSpot } from './SmallLetterSpot';

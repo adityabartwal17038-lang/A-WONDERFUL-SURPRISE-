@@ -128,10 +128,10 @@ export function SurpriseOverlay({
           <button
             type="button"
             onClick={onOpenGift}
-            className="pointer-events-auto group inline-flex h-11 cursor-pointer items-center gap-2 rounded-full border border-[#f5d583]/60 bg-gradient-to-r from-[#2c1957]/88 via-[#422274]/88 to-[#222159]/88 px-6 text-[12px] font-semibold tracking-[0.18em] text-[#fff6dc] uppercase shadow-[0_8px_32px_rgba(22,12,56,0.65),0_0_24px_rgba(241,209,138,0.28)] transition-all duration-250 hover:-translate-y-0.5 hover:border-[#ffe59e] hover:shadow-[0_12px_36px_rgba(22,12,56,0.75),0_0_32px_rgba(245,213,131,0.48)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffe59e]"
+            className="hud-btn-gold pointer-events-auto group inline-flex h-11 cursor-pointer items-center gap-2 whitespace-nowrap rounded-full px-6 text-[12px] font-semibold tracking-[0.18em] uppercase focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffe59e]"
           >
-            <Gift className="h-4 w-4 text-[#ffe08d] transition-transform duration-200 group-hover:scale-110" strokeWidth={1.8} aria-hidden="true" />
-            <span>{PERSONALIZATION_CONFIG.giftPromptButton}</span>
+            <Gift className="relative z-10 h-4 w-4 text-[#ffe394] transition-transform duration-200 group-hover:scale-110" strokeWidth={1.85} aria-hidden="true" />
+            <span className="relative z-10">{PERSONALIZATION_CONFIG.giftPromptButton}</span>
           </button>
         </div>
       )}
@@ -146,15 +146,15 @@ export function SurpriseOverlay({
         >
           <div
             ref={letterRef}
-            className="relative w-full max-w-lg rounded-3xl border border-[#f0d083]/40 bg-gradient-to-b from-[#171238]/96 via-[#120e2e]/96 to-[#0c0a22]/96 px-6 py-8 text-center shadow-[0_24px_80px_rgba(2,2,14,0.82),0_0_60px_rgba(148,108,255,0.18)] sm:px-10 sm:py-10"
+            className="hud-glass-strong relative w-full max-w-lg rounded-3xl px-6 py-8 text-center sm:px-10 sm:py-10"
           >
             <button
               type="button"
               onClick={onCloseSurprise}
               aria-label="Close letter"
-              className="absolute right-4 top-4 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-white/12 text-[#c9c3da] transition-colors hover:border-[#f0d083]/50 hover:text-white"
+              className="hud-btn-glass absolute right-4 top-4 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffe59e]"
             >
-              <X className="h-4 w-4" strokeWidth={1.8} />
+              <X className="relative z-10 h-4 w-4" strokeWidth={1.85} />
             </button>
 
             <div className="mx-auto mb-4 flex h-11 w-11 items-center justify-center rounded-full border border-[#f0d083]/40 bg-[#f0d083]/12 text-[#ffe396]">
@@ -188,10 +188,10 @@ export function SurpriseOverlay({
               <button
                 type="button"
                 onClick={onAdvanceToGallery}
-                className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-full border border-[#f5d583]/60 bg-[#dfb45e]/20 px-7 text-[12px] font-semibold tracking-[0.16em] text-[#fff6dc] uppercase transition-all hover:border-[#ffe59e] hover:bg-[#dfb45e]/32 hover:shadow-[0_0_26px_rgba(245,213,131,0.32)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffe59e]"
+                className="hud-btn-gold inline-flex h-11 cursor-pointer items-center gap-2 whitespace-nowrap rounded-full px-7 text-[12px] font-semibold tracking-[0.16em] uppercase focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffe59e]"
               >
-                <ImageIcon className="h-4 w-4 text-[#ffe08d]" strokeWidth={1.75} aria-hidden="true" />
-                <span>View Memories</span>
+                <ImageIcon className="relative z-10 h-4 w-4 text-[#ffe394]" strokeWidth={1.8} aria-hidden="true" />
+                <span className="relative z-10">View Memories</span>
               </button>
             </div>
           </div>
@@ -208,14 +208,14 @@ export function SurpriseOverlay({
             Tap any floating memory frame
           </p>
 
-          <div className="pointer-events-auto flex max-w-[94vw] items-center gap-2 overflow-x-auto rounded-full border border-white/14 bg-[rgba(10,11,30,0.82)] p-1.5 shadow-[0_12px_36px_rgba(2,3,14,0.65)]">
+          <div className="hud-glass pointer-events-auto flex max-w-[94vw] items-center gap-2 overflow-x-auto rounded-full p-1.5">
             {photos.map((photo, idx) => (
               <button
                 key={photo.id}
                 type="button"
                 onClick={() => onSelectPhoto(idx)}
                 title={photo.title}
-                className="group relative h-11 w-9 shrink-0 cursor-pointer overflow-hidden rounded-lg border border-[#f0d083]/40 transition-transform hover:scale-105 hover:border-[#ffe59e] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffe59e]"
+                className="group relative h-11 w-9 shrink-0 cursor-pointer overflow-hidden rounded-lg border border-[#f0d083]/45 transition-[transform,border-color,box-shadow] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:scale-105 hover:border-[#ffe59e] hover:shadow-[0_0_16px_rgba(245,213,131,0.38)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffe59e]"
               >
                 <img
                   src={resolvedUrls[idx]}
@@ -225,15 +225,15 @@ export function SurpriseOverlay({
               </button>
             ))}
 
-            <span aria-hidden="true" className="mx-1 h-5 w-px shrink-0 bg-white/15" />
+            <span aria-hidden="true" className="mx-1 h-5 w-px shrink-0 bg-[#f5d583]/22" />
 
             <button
               type="button"
               onClick={onAdvanceToFinale}
-              className="inline-flex h-10 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full border border-[#f5d583]/55 bg-[#dfb45e]/22 px-4 text-[11px] font-semibold tracking-[0.14em] text-[#fff6dc] uppercase transition-colors hover:bg-[#dfb45e]/34"
+              className="hud-btn-gold inline-flex h-10 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full px-4 text-[11px] font-semibold tracking-[0.14em] uppercase focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffe59e]"
             >
-              <Sparkles className="h-3.5 w-3.5 text-[#ffe191]" strokeWidth={1.8} aria-hidden="true" />
-              <span>Continue</span>
+              <Sparkles className="relative z-10 h-3.5 w-3.5 text-[#ffe394]" strokeWidth={1.85} aria-hidden="true" />
+              <span className="relative z-10">Continue</span>
             </button>
           </div>
         </div>
@@ -251,15 +251,15 @@ export function SurpriseOverlay({
           <div
             ref={viewerRef}
             onClick={(e) => e.stopPropagation()}
-            className="relative flex w-full max-w-2xl flex-col overflow-hidden rounded-3xl border border-[#f0d083]/38 bg-[#0f0c29] shadow-[0_28px_90px_rgba(0,0,0,0.85)] sm:flex-row"
+            className="hud-glass-strong relative flex w-full max-w-2xl flex-col overflow-hidden rounded-3xl sm:flex-row"
           >
             <button
               type="button"
               onClick={() => onSelectPhoto(null)}
               aria-label="Close photo viewer"
-              className="absolute right-3 top-3 z-10 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/18 bg-[#0b0920]/82 text-[#ede8f6] transition-colors hover:border-[#f0d083]/60 hover:text-white"
+              className="hud-btn-glass absolute right-3 top-3 z-10 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffe59e]"
             >
-              <X className="h-4 w-4" strokeWidth={1.9} />
+              <X className="relative z-10 h-4 w-4" strokeWidth={1.9} />
             </button>
 
             <div className="relative aspect-[4/5] w-full shrink-0 bg-[#17123a] sm:w-[54%]">
@@ -291,19 +291,19 @@ export function SurpriseOverlay({
                     onSelectPhoto((selectedPhotoIndex - 1 + photos.length) % photos.length)
                   }
                   aria-label="Previous memory"
-                  className="inline-flex h-10 cursor-pointer items-center gap-1 rounded-full border border-white/15 px-3.5 text-[11px] font-medium tracking-[0.1em] text-[#dfd9ed] uppercase transition-colors hover:border-[#f0d083]/50 hover:text-white"
+                  className="hud-btn-glass inline-flex h-10 cursor-pointer items-center gap-1 whitespace-nowrap rounded-full px-3.5 text-[11px] font-medium tracking-[0.1em] uppercase focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffe59e]"
                 >
-                  <ChevronLeft className="h-4 w-4" />
-                  <span>Prev</span>
+                  <ChevronLeft className="relative z-10 h-4 w-4" />
+                  <span className="relative z-10">Prev</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => onSelectPhoto((selectedPhotoIndex + 1) % photos.length)}
                   aria-label="Next memory"
-                  className="inline-flex h-10 cursor-pointer items-center gap-1 rounded-full border border-white/15 px-3.5 text-[11px] font-medium tracking-[0.1em] text-[#dfd9ed] uppercase transition-colors hover:border-[#f0d083]/50 hover:text-white"
+                  className="hud-btn-glass inline-flex h-10 cursor-pointer items-center gap-1 whitespace-nowrap rounded-full px-3.5 text-[11px] font-medium tracking-[0.1em] uppercase focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffe59e]"
                 >
-                  <span>Next</span>
-                  <ChevronRight className="h-4 w-4" />
+                  <span className="relative z-10">Next</span>
+                  <ChevronRight className="relative z-10 h-4 w-4" />
                 </button>
               </div>
             </div>
@@ -341,18 +341,18 @@ export function SurpriseOverlay({
               <button
                 type="button"
                 onClick={onResetGift}
-                className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-full border border-[#f5d583]/48 bg-[rgba(12,11,34,0.78)] px-4 text-[11px] font-medium tracking-[0.12em] text-[#fff1c9] uppercase transition-colors hover:border-[#ffe59e] hover:bg-[rgba(28,22,64,0.88)]"
+                className="hud-btn-gold inline-flex h-10 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full px-4 text-[11px] font-semibold tracking-[0.12em] uppercase focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffe59e]"
               >
-                <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
-                <span>Revisit Gift</span>
+                <RotateCcw className="relative z-10 h-3.5 w-3.5 text-[#ffe394]" strokeWidth={1.85} aria-hidden="true" />
+                <span className="relative z-10">Revisit Gift</span>
               </button>
               <button
                 type="button"
                 onClick={onCloseSurprise}
-                className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-full border border-white/18 bg-[rgba(10,11,30,0.72)] px-4 text-[11px] font-medium tracking-[0.1em] text-[#dcd6eb] uppercase transition-colors hover:border-white/40 hover:text-white"
+                className="hud-btn-glass inline-flex h-10 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full px-4 text-[11px] font-medium tracking-[0.1em] uppercase focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffe59e]"
               >
-                <X className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
-                <span>Explore Island</span>
+                <X className="relative z-10 h-3.5 w-3.5" strokeWidth={1.8} aria-hidden="true" />
+                <span className="relative z-10">Explore Island</span>
               </button>
             </div>
           </div>
